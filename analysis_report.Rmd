@@ -1,0 +1,68 @@
+---
+title: "Median Family Income and Geographic Food Access in St. Louis City Census Tracts"
+author: "Anton Gao"
+date: "November 2026"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+---
+
+```{r analysis, include=FALSE}
+source("analysis.R", local = TRUE)
+fmt <- function(x) formatC(x, format = "f", digits = 2)
+```
+
+## Study question
+
+Among urban St. Louis City census tracts, how does the estimated percentage of residents living more than one mile from the nearest supermarket, supercenter, or large grocery store differ with a $10,000 higher tract median family income, after adjustment for the percentages of Black residents and residents aged 65 or older?
+
+## Data and analysis
+
+The cross-sectional analysis uses the [USDA 2019 Food Access Research Atlas data](https://www.ers.usda.gov/data-products/food-access-research-atlas/download-the-data), now distributed as the 2019 Large Retailer Access Map. USDA used 2019 retailer locations, 2010 Census population counts and tract boundaries, and 2014–2018 American Community Survey family income data. The analysis includes St. Louis City (FIPS 29510), urban tracts and positive 2010 population counts, then applies the complete-case rules. The outcome is the USDA one-mile share on a 0–100 percentage scale. Income is scaled by $10,000. Two tract-level linear regressions use the same sample and equal tract weights. The adjusted model includes the percentages of Black residents and residents aged 65 or older. The income coefficient measures the difference in mean outcome, in percentage points.
+
+Residential segregation and unequal investment may shape tract income, demographic composition and retailer placement. Age composition may be related to tract income and the distribution of residents relative to retailers. The two demographic measures were specified before fitting models. They capture measured tract composition. The design supports an adjusted ecological association.
+
+## Analytic sample
+
+```{r flow-and-characteristics, echo=FALSE, results='asis'}
+knitr::kable(flow, col.names = c("Step", "Records remaining", "Excluded at step"),
+             caption = "Sequential derivation of the complete-case sample")
+cat("\n\n")
+knitr::kable(table1, col.names = c("Characteristic", "Tracts", "Median", "25th percentile", "75th percentile"),
+             digits = 2, caption = "Distribution of characteristics across the final tracts")
+```
+
+## Income estimates
+
+```{r regression-estimates, echo=FALSE}
+formatted <- data.frame(
+  Sample = regression$sample, Model = regression$model, Tracts = regression$n,
+  Estimate = fmt(regression$beta_pp_per_10000),
+  Interval = paste(fmt(regression$ci_low), "to", fmt(regression$ci_high)),
+  Adjustment = regression$adjustment
+)
+knitr::kable(formatted,
+             col.names = c("Sample", "Model", "Tracts", "Difference (pp)", "95% CI (pp)", "Adjustment"),
+             caption = "Percentage-point differences per $10,000 higher tract median family income")
+```
+
+The inverse unadjusted estimate moved toward zero after demographic adjustment. The complete-case adjusted interval includes zero and spans potentially meaningful lower access shares as well as a modest increase. Treating paired one-mile blanks as zeros in a sensitivity scenario also gave an adjusted interval that includes zero. No true zero was inferred from a classification flag alone.
+
+## Model checks
+
+```{r checks, echo=FALSE}
+knitr::kable(diagnostics, digits = 3, caption = "Diagnostics for the adjusted complete-case model")
+```
+
+The plots and a tract-level diagnostic file are generated in `results/`. Some fitted values can fall outside the outcome's valid range. Residual diagnostics and the small, selected sample limit the strength of conventional model-based inference. The residual map is a visual check with coverage limited to the included tracts.
+
+## Interpretation
+
+The data provide limited evidence of a demographic-adjusted association in the tracts with reported outcomes. A large share of eligible urban tracts lacked a reported outcome. Geography and time vintages, possible spatial dependence and the tract-level design limit interpretation. The distance measure covers a specific type of retailer and does not directly measure transportation, affordability, household food insecurity, or dietary intake. Follow-up work could verify the blank coding with USDA and incorporate newer retailer locations and transportation-based measures.
+
+## R session
+
+```{r session, echo=FALSE}
+sessionInfo()
+```

@@ -1,0 +1,18 @@
+"diagnostic","value"
+"Primary sample recorded 0 percent",8
+"Primary sample recorded 100 percent",0
+"Outcome blanks after geography and population filters",73
+"Paired blanks assigned zero in sensitivity scenario",73
+"Maximum disagreement with count-based percentage",0.0462812769628991
+"Minimum adjusted fitted percentage",-12.019510187781
+"Maximum adjusted fitted percentage",40.0232565905375
+"Adjusted fitted percentages outside 0 to 100",1
+"Adjusted residual Shapiro-Wilk p value",0.0514022104533204
+"Cook's distance screening cutoff",0.133333333333333
+"Tracts above Cook's distance cutoff",0
+"Largest Cook's distance",0.0978052572322203
+"Income VIF",1.63735626563898
+"Percent Black VIF",1.77139673331343
+"Age 65+ VIF",1.14896854962905
+"Leave-one-out minimum adjusted income coefficient",-3.50085562455254
+"Leave-one-out maximum adjusted income coefficient",-2.04245246177295

@@ -1,0 +1,5 @@
+"sample","model","n","beta_pp_per_10000","ci_low","ci_high","p_value","adjustment"
+"Primary complete cases","Unadjusted",30,-4.02977970074888,-7.61537446400591,-0.444184937491851,0.0289730995315118,"None"
+"Primary complete cases","Adjusted",30,-2.46234299998525,-7.12808165965993,2.20339565968944,0.287964656688644,"% Black and % age 65 or older"
+"Paired blanks assumed zero","Unadjusted",103,-1.41938058402252,-2.69205074995285,-0.146710418092193,0.0291905252149316,"None"
+"Paired blanks assumed zero","Adjusted",103,-0.343657440087655,-2.08012170156907,1.39280682139376,0.695393216727565,"% Black and % age 65 or older"
